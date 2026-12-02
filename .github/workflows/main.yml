@@ -1,13 +1,10 @@
 name: CI
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'src/**'
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
-
 jobs:
   check:
     runs-on: ubuntu-26.04
