@@ -5,6 +5,7 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   lint:
     runs-on: ubuntu-26.04
@@ -14,7 +15,7 @@ jobs:
       - run: mise run setup
       - run: mise run lint
 
-    test:
+  test:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
@@ -22,7 +23,7 @@ jobs:
       - run: mise run setup
       - run: mise run test
 
-    check:
+  check:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -36,9 +37,9 @@ jobs:
       - name: Test
         run: mise run test
 
-    verify:
-      name: CI result
-      needs: [lint, test]
-      runs-on: ubuntu-26.04
-      steps:
+  verify:
+    name: CI result
+    needs: [lint, test]
+    runs-on: ubuntu-26.04
+    steps:
       - run: echo "All checks passed"
