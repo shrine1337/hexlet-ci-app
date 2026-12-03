@@ -15,13 +15,16 @@ jobs:
       - run: mise run setup
       - run: mise run lint
 
-  test:
+    test:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
+      - name: Временная ошибка
+        run: exit 1
       - run: mise run test
+
 
   check:
     runs-on: ubuntu-26.04
