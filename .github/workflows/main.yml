@@ -19,3 +19,4 @@ jobs:
         run: mise run lint  
       - name: Test
         run: mise run test
+        
