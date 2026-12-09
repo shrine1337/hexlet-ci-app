@@ -37,7 +37,7 @@ jobs:
       - name: Test
         run: mise run test
 
-  parallel-demo:
+    parallel-demo:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -52,7 +52,7 @@ jobs:
       - name: Wait for tests
         wait: tests
 
-  verify:
+    verify:
     name: CI result
     needs: [lint, test]
     runs-on: ubuntu-26.04
