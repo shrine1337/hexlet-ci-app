@@ -23,7 +23,7 @@ jobs:
       - run: mise run setup
       - run: mise run test
 
-    check:
+  check:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -84,4 +84,4 @@ jobs:
           test "$RESPONSE" = "ready"
       - name: Stop server
         if: always()
-        cancel: server
+        run: pkill -f demo-server || true
