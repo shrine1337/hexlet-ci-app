@@ -44,7 +44,3 @@ run = "hk check --all"
 [tasks.fix]
 description = "Применить автоисправления"
 run = "hk fix --all"
-
-[tasks.serve-demo]
-description = "Запустить демо-сервер"
-run = "node -e \"require('http').createServer((_, r) => r.end('ready')).listen(3000, '127.0.0.1')\""
