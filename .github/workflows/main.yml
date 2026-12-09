@@ -84,4 +84,4 @@ jobs:
           test "$RESPONSE" = "ready"
       - name: Stop server
         if: always()
-        run: pkill -f demo-server || true
+        run: killall -9 node || true
