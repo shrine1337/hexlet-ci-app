@@ -23,7 +23,7 @@ jobs:
       - run: mise run setup
       - run: mise run test
 
-  check:
+    check:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -43,11 +43,14 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
-      - parallel:
-          - name: Lint
-            run: mise run lint
-          - name: Test
-            run: mise run test
+      - name: Test
+        id: tests
+        background: true
+        run: mise run test
+      - name: Lint
+        run: mise run lint
+      - name: Wait for tests
+        wait: tests
 
   verify:
     name: CI result
@@ -55,3 +58,30 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - run: echo "All checks passed"
+
+  server-demo:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.5.0
+      - name: Start server
+        id: server
+        background: true
+        run: mise run serve-demo
+      - name: Wait for server ready
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000 > /dev/null; then
+              exit 0
+            fi
+            sleep 0.5
+          done
+          exit 1
+      - name: Check response
+        run: |
+          RESPONSE=$(curl -s http://127.0.0.1:3000)
+          echo "Got: $RESPONSE"
+          test "$RESPONSE" = "ready"
+      - name: Stop server
+        if: always()
+        cancel: server
