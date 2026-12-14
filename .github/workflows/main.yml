@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
-      - run: mise run setup
+      - run: mise run setupп
       - run: mise run test
 
   check:
