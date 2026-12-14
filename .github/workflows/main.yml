@@ -74,4 +74,3 @@ jobs:
         run: test "$(curl --fail --silent http://localhost:3000/)" = ready
       - name: Stop demo server
         cancel: server
-        
