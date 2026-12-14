@@ -23,35 +23,6 @@ jobs:
       - run: mise run setup
       - run: mise run test
 
-  check:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
-        with:
-          install: true
-      - name: Setup
-        run: mise run setup
-      - name: Lint
-        run: mise run lint
-      - name: Test
-        run: mise run test
-
-  parallel-demo:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
-      - run: mise run setup
-      - name: Test
-        id: tests
-        background: true
-        run: mise run test
-      - name: Lint
-        run: mise run lint
-      - name: Wait for tests
-        wait: tests
-
   verify:
     name: CI result
     needs: [lint, test]
@@ -64,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
+      - run: mise run setup
       - name: Start demo server
         id: server
         background: true
