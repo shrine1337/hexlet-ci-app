@@ -43,3 +43,4 @@ jobs:
           curl --fail --retry 60 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 120 http://127.0.0
           test "$(curl --fail --silent http://127.0.0)" = ready
           kill $SERVER_PID || true
+
