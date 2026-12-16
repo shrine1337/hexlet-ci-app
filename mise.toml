@@ -24,10 +24,6 @@ run = "pnpm install --frozen-lockfile"
 description = "Проверить код и форматирование"
 run = ["pnpm run lint", "pnpm run format:check"]
 
-[tasks.test]
-description = "Запустить тесты и сохранить JUnit-отчёт"
-run = "pnpm test"
-
 [tasks.start]
 description = "Собрать и запустить приложение"
 depends = ["build"]
@@ -44,3 +40,10 @@ run = "hk check --all"
 [tasks.fix]
 description = "Применить автоисправления"
 run = "hk fix --all"
+
+[tasks.test]
+description = "Запустить тесты и сохранить JUnit-отчёт"
+run = [
+  "mkdir -p reports",
+  "pnpm exec vitest run --reporter=junit --outputFile=reports/test-results.xml",
+]
