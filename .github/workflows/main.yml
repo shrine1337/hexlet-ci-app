@@ -17,6 +17,13 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Get cache metadata
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/actions/cache --jq .id
+          gh api repos/actions/cache/git/ref/tags/v6 --jq .object.sha || true
+          gh api repos/actions/cache/git/ref/tags/v6.0.0 --jq .object.sha || true
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run lint
