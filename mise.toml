@@ -24,10 +24,6 @@ run = "pnpm install --frozen-lockfile"
 description = "Проверить код и форматирование"
 run = ["pnpm run lint", "pnpm run format:check"]
 
-[tasks.test]
-description = "Запустить тесты и сохранить JUnit-отчёт"
-run = "pnpm test"
-
 [tasks.start]
 description = "Собрать и запустить приложение"
 depends = ["build"]
