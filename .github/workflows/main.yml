@@ -8,35 +8,32 @@ on:
 
 jobs:
   checks:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.1
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
       - run: mise run setup
       - name: Test
-        id: tests
-        background: true
         run: mise run test
       - name: Lint
         run: mise run lint
-      - name: Wait for tests
-        wait: tests
-      - name: Wait for remaining work
-        wait-all:
 
   server-demo:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
+    env:
+      HOST: 127.0.0.1
+      PORT: 3000
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.1
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
       - name: Start demo server
-        id: server
-        background: true
-        run: mise run serve-demo
+        run: |
+          mise run serve-demo &
+          echo $! > server.pid
       - name: Wait for readiness
-        run: curl --fail --retry 60 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 120 http://127.0.0
+        run: curl --fail --retry 60 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 120 "http://${HOST}:${PORT}/"
       - name: Check response
-        run: test "$(curl --fail --silent http://127.0.0.1:3000/)" = wrong
+        run: test "$(curl --fail --silent "http://${HOST}:${PORT}/")" = wrong
       - name: Stop demo server
         if: always()
-        cancel: server
+        run: kill $(cat server.pid)
