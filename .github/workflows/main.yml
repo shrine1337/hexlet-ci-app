@@ -17,12 +17,6 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Get repo ids
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api repos/actions/upload-artifact --jq .id
-          gh api repos/actions/download-artifact --jq .id
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run lint
