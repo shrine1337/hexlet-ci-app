@@ -17,6 +17,13 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Generate lockfile
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh extension install actions/gh-actions-lock
+          gh actions-lock
+          cat .github/workflows/actions.lock
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run lint
