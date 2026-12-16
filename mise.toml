@@ -44,3 +44,10 @@ run = "hk check --all"
 [tasks.fix]
 description = "Применить автоисправления"
 run = "hk fix --all"
+
+[tasks.test]
+description = "Запустить тесты и сохранить JUnit-отчёт"
+run = [
+  "mkdir -p reports",
+  "pnpm exec vitest run --reporter=junit --outputFile=reports/test-results.xml",
+]
