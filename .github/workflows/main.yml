@@ -6,12 +6,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  CHECK_LABEL: training
+
 jobs:
   lint:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.1
       - run: mise run setup
       - run: mise run lint
 
@@ -19,21 +22,43 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
-      - run: mise run setupп
+      - uses: jdx/mise-action@v5.6.1
+      - run: mise run setup
       - run: mise run test
+      - name: Explain failure
+        if: ${{ failure() }}
+        run: echo 'A check failed. Open the first failed step and inspect its log.'
 
   check:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.1
         with:
           install: true
+      - name: Show workflow values
+        run: |
+          printf '%s\n' "$CHECK_LABEL"
+          printf '%s\n' "$GITHUB_WORKFLOW"
+      - name: Show step value
+        env:
+          CHECK_LABEL: local-step
+        run: printf '%s\n' "$CHECK_LABEL"
+      - name: Show workflow value again
+        run: printf '%s\n' "$CHECK_LABEL"
+      - name: Manual run information
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo 'This step was requested manually'
+      - name: Show run information
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: printf '%s\n' "$LABEL" "$EVENT_NAME" "$WORKFLOW_NAME"
       - name: Setup
         run: mise run setup
       - name: Lint
-        run: mise run lint  
+        run: mise run lint
       - name: Test
         run: mise run test
 
