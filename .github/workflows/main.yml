@@ -17,10 +17,6 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Get download-artifact sha
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api repos/actions/download-artifact/git/ref/tags/v8.0.2 --jq .object.sha
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run lint
