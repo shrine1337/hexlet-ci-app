@@ -6,23 +6,23 @@ on:
     branches: [main]
   workflow_dispatch:
 
-jobs:
-  checks:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.1
-      - run: mise run setup
-      - name: Test
-        id: tests
-        background: true
-        run: mise run test
-      - name: Lint
-        run: mise run lint
-      - name: Wait for tests
-        wait: tests
-      - name: Wait for remaining work
-        wait-all:
+  jobs:
+    checks:
+      runs-on: ubuntu-26.04
+      steps:
+        - uses: actions/checkout@v7.0.1
+        - uses: jdx/mise-action@v5.6.1
+        - run: mise run setup
+        - name: Test
+          id: tests
+          background: true
+          run: mise run test
+        - name: Lint
+          run: mise run lint
+        - name: Wait for tests
+          wait: tests
+        - name: Wait for remaining work
+          wait-all:
 
     server-demo:
     runs-on: ubuntu-26.04
